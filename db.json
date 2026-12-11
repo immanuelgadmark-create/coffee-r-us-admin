@@ -1,0 +1,20 @@
+{
+  "store_info": [
+    {
+      "id": 1,
+      "name": "Coffee R Us",
+      "description": "The go to store for your coffee needs",
+      "phone_number": "555-5555"
+    }
+  ],
+  "coffee": [
+    { "id": 1, "name": "Vanilla Bean", "description": "Medium Roast, nutty flavor", "origin": "Colombia", "price": 10 },
+    { "id": 2, "name": "House Blend", "description": "Dark Roast, rich flavor", "origin": "Vietnam", "price": 12 },
+    { "id": 3, "name": "Morning Sunrise", "description": "Light Roast, bright and citrusy", "origin": "Ethiopia", "price": 14 },
+    { "id": 4, "name": "Midnight Espresso", "description": "Dark Roast, bold and smoky", "origin": "Brazil", "price": 13 },
+    { "id": 5, "name": "Highland Gold", "description": "Medium Roast, caramel sweetness", "origin": "Colombia", "price": 11 },
+    { "id": 6, "name": "Saigon Mocha", "description": "Medium Dark Roast, chocolatey finish", "origin": "Vietnam", "price": 12.5 },
+    { "id": 7, "name": "Yirgacheffe Float", "description": "Light Roast, floral and fruity", "origin": "Ethiopia", "price": 15 },
+    { "id": 8, "name": "Cerrado Classic", "description": "Medium Roast, smooth and balanced", "origin": "Brazil", "price": 9.5 }
+  ]
+}
