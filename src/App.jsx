@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import CoffeeProvider from "./context/CoffeeProvider";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
@@ -7,7 +8,7 @@ import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
-    <>
+    <CoffeeProvider>
       <Navbar />
       <main className="page">
         <Routes>
@@ -17,6 +18,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-    </>
+    </CoffeeProvider>
   );
 }

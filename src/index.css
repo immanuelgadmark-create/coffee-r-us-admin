@@ -3,3 +3,17 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 .navbar a { color: #fff; text-decoration: none; padding-bottom: 4px; }
 .navbar a.active { border-bottom: 3px solid #fff; }
 .page { padding: 1rem 2rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shop { display: flex; gap: 1.5rem; }
+.sidebar { min-width: 160px; }
+.sidebar .checkbox { display: block; }
+.grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.card { background: #d9d9d9; border-radius: 8px; padding: 1rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shop { display: flex; gap: 1.5rem; }
+.sidebar { min-width: 160px; }
+.sidebar .checkbox { display: block; }
+.grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.card { background: #d9d9d9; border-radius: 8px; padding: 1rem; }
