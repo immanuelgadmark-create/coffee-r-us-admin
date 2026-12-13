@@ -1,3 +1,4 @@
+import Loading from "../components/Loading";
 import { useMemo, useState } from "react";
 import useCoffee from "../hooks/useCoffee";
 import SearchFilters from "../components/SearchFilters";
@@ -36,7 +37,7 @@ export default function Shop() {
   }
 
   // All hooks are above these early returns, which keeps the hook order stable.
-  if (loading) return <p>Loading products…</p>;
+  if (loading) return <Loading />;
   if (error) return <p role="alert">Could not load products: {error}</p>;
 
   return (

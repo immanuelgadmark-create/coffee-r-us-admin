@@ -1,16 +1,71 @@
-# React + Vite
+# Coffee R Us – Shop & Admin Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React app for a fictional coffee store. Visitors can browse and search products; an administrator can add products, change prices and delete products. Data is saved in a fake REST backend (json-server), so changes survive a page reload.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Home** – store name, tagline and phone number, loaded from the API.
+- **Shop** – grid of products with live search by name and filtering by origin.
+- **Admin Portal** – form to add a product (with validation), plus a list where each price can be edited and each product deleted.
+- **Client-side routing** – `/`, `/shop`, `/admin` and a "Page not found" route, with an underlined active link.
+- **Responsive layout** – the sidebar moves above the grid on small screens.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, Vite, React Router 7, json-server 0.17.4 (fake backend), Vitest and React Testing Library.
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requires Node.js 20.19+ or 22.12+.
+
+### 1. Install
+
+    git clone https://github.com/immanuelgadmark-create/coffee-r-us-admin.git
+    cd coffee-r-us-admin
+    npm install
+
+### 2. Start the fake backend (terminal 1)
+
+    npm run server
+
+It serves the data from `db.json` at http://localhost:3001.
+
+### 3. Start the app (terminal 2)
+
+    npm run dev
+
+Open the address Vite prints (usually http://localhost:5173).
+
+## Usage
+
+- Use **Shop** to search by name or tick origins to filter.
+- Use **Admin Portal** to add a product, edit a price and click **Save price**, or click **Delete**.
+- Every change is sent to the backend with POST, PATCH or DELETE and is still there after a reload.
+
+## Tests
+
+    npm test -- --run
+
+The suite covers routing, reading and searching products, creating, updating and deleting products, form validation, error handling and the `useFetch` hook. It uses a fake `fetch`, so the backend does not need to be running.
+
+## Project structure
+
+    src/
+      api.js                  base URL of the backend
+      App.jsx                 routes
+      components/             Navbar, CoffeeCard, SearchFilters, CoffeeForm, AdminList
+      context/CoffeeProvider  shared product list and add/update/delete functions
+      hooks/                  useFetch (GET) and useCoffee (context access)
+      pages/                  Home, Shop, Admin, NotFound
+      tests/                  Vitest + React Testing Library tests
+    db.json                   sample data served by json-server
+
+## Known limitations
+
+- There is no login: anyone who knows the `/admin` address can use it.
+- Only the price can be edited after a product is created.
+- Deleting has no confirmation and no undo.
+- Search matches product names only, and the origin filter needs an exact match.
+- The screen updates only after the backend confirms a change, so it can feel slower on a slow connection.
+- json-server is a development tool and rewrites `db.json` whenever data changes. Run `git restore db.json` to reset the sample data.
+- There is no pagination and there are no product images.
