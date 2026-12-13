@@ -1,3 +1,4 @@
+import Loading from "./Loading";
 import { useState } from "react";
 import useCoffee from "../hooks/useCoffee";
 
@@ -52,7 +53,7 @@ function AdminRow({ item }) {
 export default function AdminList() {
   const { coffee, loading, error } = useCoffee();
 
-  if (loading) return <p>Loading products…</p>;
+  if (loading) return <Loading />;
   if (error) return <p role="alert">Could not load products: {error}</p>;
 
   return (
