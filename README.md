@@ -69,3 +69,15 @@ The suite covers routing, reading and searching products, creating, updating and
 - The screen updates only after the backend confirms a change, so it can feel slower on a slow connection.
 - json-server is a development tool and rewrites `db.json` whenever data changes. Run `git restore db.json` to reset the sample data.
 - There is no pagination and there are no product images.
+
+## Live demo
+
+- App (Vercel): https://coffee-r-us-adminn.vercel.app
+- API (Render): https://coffee-r-us-api.onrender.com/coffee
+
+The API runs on Render's free plan. It sleeps after about 15 minutes without traffic, so the first request can take up to a minute. Products added, edited or deleted on the live site are kept only until the API restarts, because Render's free disk is not permanent. The sample data from `db.json` returns after a restart or redeploy.
+
+## Deployment
+
+- **Frontend (Vercel):** Vite preset with the environment variable `VITE_API_URL` set to the Render URL. `vercel.json` rewrites every path to `index.html` so direct visits to `/shop` and `/admin` work.
+- **Backend (Render):** web service that runs `npm start` (json-server bound to `0.0.0.0` and Render's `PORT`).
