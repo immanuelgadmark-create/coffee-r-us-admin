@@ -72,8 +72,8 @@ The suite covers routing, reading and searching products, creating, updating and
 
 ## Live demo
 
-- App (Vercel): https://coffee-r-us-adminn.vercel.app
-- API (Render): https://coffee-r-us-api.onrender.com/coffee
+- App (Vercel):https://coffee-r-us-admin-dh2f.vercel.app/admin
+- API (Render): https://coffee-r-us-admin.onrender.com
 
 The API runs on Render's free plan. It sleeps after about 15 minutes without traffic, so the first request can take up to a minute. Products added, edited or deleted on the live site are kept only until the API restarts, because Render's free disk is not permanent. The sample data from `db.json` returns after a restart or redeploy.
 
